@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>North Quest Digital — Digital Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1a2fa8;--mid:#1da880;--green:#7ed321;--lime:#b5e833;--dark:#0a0e2a;--dark2:#111535;--card:#141838;--text:#e8ecff;--muted:#8892c8;--grad:linear-gradient(135deg,#1a2fa8,#1da880,#7ed321);--grad2:linear-gradient(90deg,#1a2fa8,#1da880,#7ed321)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#0a0e2a;color:#e8ecff;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(10,14,42,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;background:linear-gradient(90deg,#1a2fa8,#1da880,#7ed321);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav ul a{color:#8892c8;text-decoration:none;font-size:.9rem;transition:color .2s}
+nav ul a:hover{color:#fff}
+.nav-cta{background:linear-gradient(135deg,#1a2fa8,#1da880,#7ed321);color:#fff;border:none;padding:.55rem 1.4rem;border-radius:50px;font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;transition:opacity .2s}
+.nav-cta:hover{opacity:.82}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 5% 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(30,168,128,.18) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 15% 80%,rgba(26,47,168,.25) 0%,transparent 55%),radial-gradient(ellipse 40% 40% at 85% 15%,rgba(126,211,33,.12) 0%,transparent 50%)}
+.hero-grid{position:absolute;inset:0;z-index:0;opacity:.05;background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:1;max-width:720px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:50px;padding:.4rem 1rem;font-size:.78rem;color:#b5e833;margin-bottom:2rem;letter-spacing:.06em;text-transform:uppercase}
+.hero-badge span{width:7px;height:7px;background:#b5e833;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.6rem,5.5vw,4.8rem);line-height:1.05;margin-bottom:1.5rem}
+.grad{background:linear-gradient(90deg,#1a2fa8,#1da880,#7ed321);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.1rem;color:#8892c8;max-width:520px;line-height:1.75;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,#1a2fa8,#1da880,#7ed321);color:#fff;padding:.85rem 2rem;border-radius:50px;font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 32px rgba(30,168,128,.3);display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 42px rgba(30,168,128,.45)}
+.btn-outline{background:transparent;color:#e8ecff;padding:.85rem 2rem;border-radius:50px;border:1px solid rgba(255,255,255,.2);font-family:'Syne',sans-serif;font-weight:600;font-size:.95rem;text-decoration:none;transition:border-color .2s,color .2s;display:inline-block}
+.btn-outline:hover{border-color:#7ed321;color:#7ed321}
+.hero-floats{position:absolute;right:6%;bottom:15%;z-index:1;display:flex;flex-direction:column;gap:1rem}
+.stat-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px);border-radius:16px;padding:.9rem 1.4rem;text-align:center;animation:float 4s ease-in-out infinite}
+.stat-card:nth-child(2){animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.stat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:1.8rem;background:linear-gradient(90deg,#1a2fa8,#1da880,#7ed321);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-lbl{font-size:.72rem;color:#8892c8}
+
+/* SECTIONS */
+section{padding:90px 5%}
+.tag{font-size:.73rem;text-transform:uppercase;letter-spacing:.1em;color:#7ed321;font-weight:700;margin-bottom:.6rem}
+h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.9rem,3.5vw,2.9rem);line-height:1.1;margin-bottom:.9rem}
+.sub{color:#8892c8;font-size:1rem;line-height:1.75;max-width:540px;margin-bottom:2.8rem}
+
+/* CARDS */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+.card{background:#141838;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:2rem;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(30,168,128,.4)}
+.card::before{content:'';position:absolute;inset:0;opacity:0;background:linear-gradient(135deg,rgba(26,47,168,.12),rgba(30,168,128,.08));transition:opacity .3s}
+.card:hover::before{opacity:1}
+.card-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.1rem;background:linear-gradient(135deg,#1a2fa8,#1da880,#7ed321)}
+.card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:.5rem}
+.card p{color:#8892c8;font-size:.875rem;line-height:1.65}
+
+/* VIDEOS */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem}
+.vcard{background:#141838;border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden;transition:transform .3s}
+.vcard:hover{transform:translateY(-5px)}
+.vwrap{position:relative;padding-bottom:56.25%;background:#0d1020}
+.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.vinfo{padding:1.2rem 1.5rem}
+.vtag{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:#7ed321;font-weight:700;margin-bottom:.35rem}
+.vinfo h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.98rem;margin-bottom:.3rem}
+.vinfo p{color:#8892c8;font-size:.82rem;line-height:1.5}
+
+/* PRICING */
+.fee-banner{background:linear-gradient(135deg,rgba(26,47,168,.3),rgba(30,168,128,.2));border:1px solid rgba(30,168,128,.35);border-radius:16px;padding:1.2rem 1.8rem;margin-bottom:2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.fee-banner strong{font-family:'Syne',sans-serif;font-size:1rem}
+.fee-banner span{display:block;color:#8892c8;font-size:.85rem;margin-top:.2rem}
+.fee-badge{background:linear-gradient(135deg,#1a2fa8,#1da880,#7ed321);color:#fff;padding:.35rem 1rem;border-radius:50px;font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;white-space:nowrap}
+.billing-row{display:flex;align-items:center;gap:.8rem;margin-bottom:2.5rem;font-size:.9rem;color:#8892c8}
+.toggle-btn{width:50px;height:26px;background:rgba(255,255,255,.12);border-radius:50px;border:none;cursor:pointer;position:relative;transition:background .3s}
+.toggle-btn.on{background:#1da880}
+.toggle-btn::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:transform .3s}
+.toggle-btn.on::after{transform:translateX(24px)}
+.blabel{font-weight:600}
+.blabel.active{color:#b5e833}
+.pricegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem}
+.pcard{background:#141838;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:2.2rem;position:relative;transition:transform .3s,border-color .3s}
+.pcard:hover{transform:translateY(-6px)}
+.pcard.featured{border-color:rgba(30,168,128,.5);background:linear-gradient(135deg,rgba(26,47,168,.2),rgba(30,168,128,.12))}
+.pop-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#1a2fa8,#1da880,#7ed321);color:#fff;padding:.28rem 1.1rem;border-radius:50px;font-family:'Syne',sans-serif;font-weight:700;font-size:.72rem;white-space:nowrap}
+.pname{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem}
+.psub{color:#8892c8;font-size:.82rem;margin:.25rem 0 1.3rem}
+.pbig{font-family:'Syne',sans-serif;font-weight:800;font-size:2.6rem;background:linear-gradient(90deg,#1a2fa8,#1da880,#7ed321);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pper{color:#8892c8;font-size:.82rem}
+.paddons{font-size:.76rem;color:#8892c8;margin:.3rem 0 1.3rem}
+.paddons span{color:#b5e833}
+hr.div{border:none;border-top:1px solid rgba(255,255,255,.07);margin:1.3rem 0}
+.feats{list-style:none;display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.8rem}
+.feats li{display:flex;align-items:flex-start;gap:.55rem;font-size:.86rem;color:#8892c8}
+.feats li::before{content:'✓';color:#7ed321;font-weight:700;flex-shrink:0;margin-top:1px}
+.feats li.no{color:rgba(255,255,255,.22)}
+.feats li.no::before{content:'✕';color:rgba(255,255,255,.2)}
+.pbtn{display:block;text-align:center;padding:.8rem;border-radius:50px;font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;border:none;width:100%;text-decoration:none;transition:all .25s}
+.pbtn.out{background:transparent;color:#e8ecff;border:1px solid rgba(255,255,255,.2)}
+.pbtn.out:hover{border-color:#7ed321;color:#7ed321}
+.pbtn.fill{background:linear-gradient(135deg,#1a2fa8,#1da880,#7ed321);color:#fff;box-shadow:0 8px 24px rgba(30,168,128,.3)}
+.pbtn.fill:hover{box-shadow:0 12px 32px rgba(30,168,128,.48);transform:translateY(-1px)}
+
+/* HOSTING */
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.hcard{background:#141838;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.4rem;text-align:center;transition:transform .3s,border-color .3s}
+.hcard:hover{transform:translateY(-4px);border-color:rgba(30,168,128,.3)}
+.hcard h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.35rem}
+.hprice{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;background:linear-gradient(90deg,#1a2fa8,#1da880,#7ed321);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hcard p{font-size:.8rem;color:#8892c8;margin-top:.35rem;line-height:1.5}
+
+/* MAINTENANCE */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
+.mcard{background:#141838;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:2rem;transition:transform .3s,border-color .3s}
+.mcard:hover{transform:translateY(-5px);border-color:rgba(126,211,33,.35)}
+.micon{font-size:2rem;margin-bottom:.9rem}
+.mcard h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:.5rem}
+.mcard p{color:#8892c8;font-size:.86rem;line-height:1.65;margin-bottom:1rem}
+.mprice{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;background:linear-gradient(90deg,#1a2fa8,#1da880,#7ed321);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* PROCESS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0}
+.step{padding:2rem;position:relative}
+.step:not(:last-child)::after{content:'→';position:absolute;right:-10px;top:2.2rem;color:#1da880;font-size:1.4rem}
+.snum{font-family:'Syne',sans-serif;font-weight:800;font-size:2.8rem;background:linear-gradient(90deg,#1a2fa8,#1da880,#7ed321);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:.65rem}
+.step h4{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.4rem}
+.step p{color:#8892c8;font-size:.85rem;line-height:1.6}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,rgba(26,47,168,.4),rgba(30,168,128,.28),rgba(126,211,33,.18));border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);text-align:center;padding:90px 5%}
+.cta h2{margin-bottom:.9rem}
+.cta > p{color:#8892c8;max-width:440px;margin:0 auto 2.2rem}
+.cta-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:#111535;border-top:1px solid rgba(255,255,255,.06);padding:55px 5% 28px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.8rem}
+.fbrand p{color:#8892c8;font-size:.85rem;line-height:1.7;margin:.8rem 0}
+.fcol h5{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:.9rem}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.fcol ul a{color:#8892c8;text-decoration:none;font-size:.83rem;transition:color .2s}
+.fcol ul a:hover{color:#7ed321}
+.fbot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.06)}
+.fbot p{color:#8892c8;font-size:.78rem}
+.fgrad{background:linear-gradient(90deg,#1a2fa8,#1da880,#7ed321);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s,transform .65s}
+.reveal.vis{opacity:1;transform:none}
+
+/* DARK SECTION BG */
+.dark-sec{background:#111535}
+
+@media(max-width:900px){
+  .hero-floats{display:none}
+  nav ul{display:none}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .steps{grid-template-columns:1fr}
+  .step::after{display:none}
+  .fgrid{grid-template-columns:1fr}
+  h1{font-size:2.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a href="#" class="logo-text">NQ Digital</a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Our Work</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#maintenance">Maintenance</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a Quote</button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span>North Quest Digital — Building the Future</div>
+    <h1>Digital Solutions<br>That <span class="grad">Drive Results</span></h1>
+    <p>From powerful ecommerce stores to stunning business websites — we build digital experiences that convert visitors into loyal customers. On time, on budget.</p>
+    <div class="hero-btns">
+      <a href="#pricing" class="btn-primary">View Packages</a>
+      <a href="#work" class="btn-outline">See Our Work</a>
+    </div>
+  </div>
+  <div class="hero-floats">
+    <div class="stat-card">
+      <div class="stat-num">50+</div>
+      <div class="stat-lbl">Projects Delivered</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">$50</div>
+      <div class="stat-lbl">Flat Service Fee</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="reveal">
+    <div class="tag">What We Build</div>
+    <h2>Full-Stack <span class="grad">Digital Solutions</span></h2>
+    <p class="sub">Every digital touchpoint — from eye-catching storefronts to powerful business platforms — built to grow with you.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card reveal">
+      <div class="card-icon">🛒</div>
+      <h3>Ecommerce Stores</h3>
+      <p>Full-featured online stores with product management, secure checkout, payment gateway integration, and inventory tracking. Ready to sell from day one.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">🌐</div>
+      <h3>Business Websites</h3>
+      <p>Professional websites that represent your brand beautifully — landing pages, portfolios, corporate sites, and service-based business pages.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">📱</div>
+      <h3>Mobile-First Design</h3>
+      <p>Every site we build is fully responsive and optimised for mobile devices — because most of your customers are browsing on their phones.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">⚡</div>
+      <h3>Performance & SEO</h3>
+      <p>Fast-loading, search-engine-optimised websites that rank well on Google and provide a lightning-fast experience for every visitor.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">🔒</div>
+      <h3>Hosting & Security</h3>
+      <p>Reliable hosting solutions with SSL certificates, regular backups, and security monitoring to keep your site safe and online 24/7.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">🛠️</div>
+      <h3>Ongoing Maintenance</h3>
+      <p>Flexible maintenance plans for updates, edits, and technical support — or choose one-time creation and own it outright.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORK / VIDEOS ===== -->
+<section id="work" class="dark-sec">
+  <div class="reveal">
+    <div class="tag">Portfolio</div>
+    <h2>Previous <span class="grad">Web Applications</span></h2>
+    <p class="sub">Real projects, real results — watch our work in action.</p>
+  </div>
+  <div class="video-grid">
+    <div class="vcard reveal">
+      <div class="vwrap">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1" title="Ecommerce Store Demo" allowfullscreen></iframe>
+      </div>
+      <div class="vinfo">
+        <div class="vtag">Ecommerce</div>
+        <h4>FashionHub Online Store</h4>
+        <p>Full ecommerce store with product variants, cart functionality, and Stripe payment checkout integration.</p>
+      </div>
+    </div>
+    <div class="vcard reveal">
+      <div class="vwrap">
+        <iframe src="https://www.youtube.com/embed/LXb3EKWsInQ?rel=0&modestbranding=1" title="Corporate Website Demo" allowfullscreen></iframe>
+      </div>
+      <div class="vinfo">
+        <div class="vtag">Business Website</div>
+        <h4>ProServ Corporate Site</h4>
+        <p>Corporate website with services, team profiles, case studies, and fully integrated lead-generation forms.</p>
+      </div>
+    </div>
+    <div class="vcard reveal">
+      <div class="vwrap">
+        <iframe src="https://www.youtube.com/embed/ZSt9tm3RoUU?rel=0&modestbranding=1" title="Booking Platform Demo" allowfullscreen></iframe>
+      </div>
+      <div class="vinfo">
+        <div class="vtag">Web Application</div>
+        <h4>BookEasy Booking Platform</h4>
+        <p>Real-time appointment booking system with availability calendar, SMS reminders, and admin dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section id="pricing">
+  <div class="reveal">
+    <div class="tag">Transparent Pricing</div>
+    <h2>Packages That Fit <span class="grad">Every Budget</span></h2>
+  </div>
+
+  <div class="fee-banner reveal">
+    <div>
+      <strong>💡 Flat $50 Service Fee on All Packages</strong>
+      <span>Hosting and domain name are additional — choose from the options below to suit your needs.</span>
+    </div>
+    <div class="fee-badge">$50 Service Fee</div>
+  </div>
+
+  <div class="billing-row reveal">
+    <span class="blabel active" id="lbl-once">One-Time Creation</span>
+    <button class="toggle-btn" id="tog" onclick="toggleBilling()"></button>
+    <span class="blabel" id="lbl-monthly">Monthly Maintenance</span>
+  </div>
+
+  <div class="pricegrid">
+    <!-- BASE -->
+    <div class="pcard reveal">
+      <div class="pname">Base</div>
+      <div class="psub">Perfect for getting online fast</div>
+      <div><span class="pbig" id="p0">$199</span><span class="pper" id="pp0">&nbsp;one-time</span></div>
+      <div class="paddons">+$50 service fee &nbsp;|&nbsp; <span>Hosting from $8/mo</span> &nbsp;|&nbsp; <span>Domain from $12/yr</span></div>
+      <hr class="div">
+      <ul class="feats">
+        <li>Up to 5 pages</li>
+        <li>Mobile responsive design</li>
+        <li>Contact form integration</li>
+        <li>Basic SEO setup</li>
+        <li>SSL certificate included</li>
+        <li class="no">Ecommerce functionality</li>
+        <li class="no">Custom animations</li>
+        <li class="no">Priority support</li>
+      </ul>
+      <button class="pbtn out" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    </div>
+    <!-- STANDARD -->
+    <div class="pcard featured reveal">
+      <div class="pop-badge">⭐ Most Popular</div>
+      <div class="pname">Standard</div>
+      <div class="psub">Full-featured business presence</div>
+      <div><span class="pbig" id="p1">$499</span><span class="pper" id="pp1">&nbsp;one-time</span></div>
+      <div class="paddons">+$50 service fee &nbsp;|&nbsp; <span>Hosting from $15/mo</span> &nbsp;|&nbsp; <span>Domain from $12/yr</span></div>
+      <hr class="div">
+      <ul class="feats">
+        <li>Up to 15 pages</li>
+        <li>Custom design &amp; branding</li>
+        <li>Ecommerce (up to 50 products)</li>
+        <li>Advanced SEO + analytics</li>
+        <li>Blog / CMS integration</li>
+        <li>Payment gateway setup</li>
+        <li>Custom animations</li>
+        <li class="no">Priority support</li>
+      </ul>
+      <button class="pbtn fill" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    </div>
+    <!-- PREMIUM -->
+    <div class="pcard reveal">
+      <div class="pname">Premium</div>
+      <div class="psub">Enterprise-grade digital solution</div>
+      <div><span class="pbig" id="p2">$999</span><span class="pper" id="pp2">&nbsp;one-time</span></div>
+      <div class="paddons">+$50 service fee &nbsp;|&nbsp; <span>Hosting from $25/mo</span> &nbsp;|&nbsp; <span>Domain from $12/yr</span></div>
+      <hr class="div">
+      <ul class="feats">
+        <li>Unlimited pages</li>
+        <li>Fully custom design system</li>
+        <li>Ecommerce (unlimited products)</li>
+        <li>Multi-payment gateway</li>
+        <li>Custom web app features</li>
+        <li>Performance optimisation</li>
+        <li>Launch support &amp; training</li>
+        <li>3 months priority support</li>
+      </ul>
+      <button class="pbtn out" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOSTING & DOMAIN ===== -->
+<section style="padding-top:0;padding-bottom:80px">
+  <div class="reveal">
+    <div class="tag">Add-Ons</div>
+    <h2>Hosting &amp; <span class="grad">Domain Options</span></h2>
+    <p class="sub">Scalable, reliable infrastructure to keep your site fast and always online.</p>
+  </div>
+  <div class="hgrid reveal">
+    <div class="hcard"><h4>Starter Hosting</h4><div class="hprice">$8<small style="font-size:.85rem">/mo</small></div><p>1 website · 5GB storage · Free SSL · Basic backups</p></div>
+    <div class="hcard"><h4>Business Hosting</h4><div class="hprice">$15<small style="font-size:.85rem">/mo</small></div><p>3 websites · 20GB storage · Daily backups · CDN</p></div>
+    <div class="hcard"><h4>Pro Hosting</h4><div class="hprice">$25<small style="font-size:.85rem">/mo</small></div><p>Unlimited sites · 50GB · Priority servers · Staging</p></div>
+    <div class="hcard"><h4>.com Domain</h4><div class="hprice">$12<small style="font-size:.85rem">/yr</small></div><p>Standard .com registration with free DNS management</p></div>
+    <div class="hcard"><h4>.co.zw Domain</h4><div class="hprice">$35<small style="font-size:.85rem">/yr</small></div><p>Local Zimbabwe domain · Ideal for local businesses</p></div>
+    <div class="hcard"><h4>Premium Domains</h4><div class="hprice">$20+<small style="font-size:.85rem">/yr</small></div><p>.net · .org · .io · .store and other TLDs available</p></div>
+  </div>
+</section>
+
+<!-- ===== MAINTENANCE ===== -->
+<section id="maintenance" class="dark-sec">
+  <div class="reveal">
+    <div class="tag">Ongoing Support</div>
+    <h2>Maintenance <span class="grad">Plans</span></h2>
+    <p class="sub">Keep your site updated and secure with a monthly plan, or launch once and own it outright. Completely your choice.</p>
+  </div>
+  <div class="mgrid">
+    <div class="mcard reveal">
+      <div class="micon">🚀</div>
+      <h3>One-Time Creation</h3>
+      <p>We build your site, hand over all files and access credentials, and you manage it yourself. No recurring fees — pure ownership from day one.</p>
+      <div class="mprice">Included</div>
+      <div style="font-size:.75rem;color:#8892c8;margin-top:.2rem">in all packages</div>
+    </div>
+    <div class="mcard reveal">
+      <div class="micon">🔧</div>
+      <h3>Basic Maintenance</h3>
+      <p>Monthly plugin and CMS updates, uptime monitoring, security checks, and 1 hour of content edits per month.</p>
+      <div class="mprice">$25<span style="font-size:.9rem;font-weight:400;color:#8892c8">/mo</span></div>
+    </div>
+    <div class="mcard reveal">
+      <div class="micon">⭐</div>
+      <h3>Standard Maintenance</h3>
+      <p>Everything in Basic plus up to 3 hours of content and design edits, performance monitoring, and a monthly analytics report.</p>
+      <div class="mprice">$60<span style="font-size:.9rem;font-weight:400;color:#8892c8">/mo</span></div>
+    </div>
+    <div class="mcard reveal">
+      <div class="micon">💎</div>
+      <h3>Premium Maintenance</h3>
+      <p>Full-service: unlimited edits, priority response, security audits, SEO monitoring, and a dedicated account manager.</p>
+      <div class="mprice">$120<span style="font-size:.9rem;font-weight:400;color:#8892c8">/mo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section>
+  <div class="reveal">
+    <div class="tag">How It Works</div>
+    <h2>Simple 4-Step <span class="grad">Process</span></h2>
+    <p class="sub">From first contact to live website — a clear, stress-free workflow every time.</p>
+  </div>
+  <div class="steps reveal">
+    <div class="step">
+      <div class="snum">01</div>
+      <h4>Discovery Call</h4>
+      <p>Tell us your goals. We'll recommend the right package and walk you through the plan.</p>
+    </div>
+    <div class="step">
+      <div class="snum">02</div>
+      <h4>Design Mockup</h4>
+      <p>We create a visual mockup for your approval before writing a single line of code.</p>
+    </div>
+    <div class="step">
+      <div class="snum">03</div>
+      <h4>Development</h4>
+      <p>We build with clean, optimised code — fast, SEO-ready, and mobile-first.</p>
+    </div>
+    <div class="step">
+      <div class="snum">04</div>
+      <h4>Launch</h4>
+      <p>You review, we refine. When you're happy we go live and hand over the keys.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta" id="contact">
+  <div class="reveal">
+    <div class="tag">Get Started</div>
+    <h2>Ready to Build Your<br><span class="grad">Digital Presence?</span></h2>
+    <p>No fluff, no hidden costs — just honest digital solutions with a flat $50 service fee.</p>
+    <div class="cta-btns">
+      <a href="mailto:hello@northquestdigital.com" class="btn-primary">📧 Email Us</a>
+      <a href="https://wa.me/263000000000" class="btn-outline">💬 WhatsApp Us</a>
+    </div>
+    <p style="margin-top:1.8rem;font-size:.82rem;color:#8892c8">Free consultation &nbsp;•&nbsp; Response within 24 hours &nbsp;•&nbsp; No obligation</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="fgrid">
+    <div class="fbrand">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;background:linear-gradient(90deg,#1a2fa8,#1da880,#7ed321);-webkit-background-clip:text;-webkit-text-fill-color:transparent">NQ Digital</div>
+      <p>North Quest Digital builds powerful, beautiful websites and ecommerce solutions that help businesses grow online. Based in Zimbabwe, serving clients worldwide.</p>
+      <div style="display:flex;gap:.7rem;margin-top:.8rem;font-size:1.3rem">
+        <a href="#" style="text-decoration:none" title="Facebook">📘</a>
+        <a href="#" style="text-decoration:none" title="Instagram">📸</a>
+        <a href="#" style="text-decoration:none" title="LinkedIn">💼</a>
+      </div>
+    </div>
+    <div class="fcol">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Ecommerce Stores</a></li>
+        <li><a href="#services">Business Websites</a></li>
+        <li><a href="#services">Web Applications</a></li>
+        <li><a href="#maintenance">Maintenance Plans</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h5>Packages</h5>
+      <ul>
+        <li><a href="#pricing">Base — $199</a></li>
+        <li><a href="#pricing">Standard — $499</a></li>
+        <li><a href="#pricing">Premium — $999</a></li>
+        <li><a href="#pricing">Hosting Add-Ons</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#work">Our Work</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <p>© 2026 <span class="fgrad">North Quest Digital</span>. All rights reserved.</p>
+    <p>$50 service fee on all projects &nbsp;•&nbsp; Hosting &amp; domain sold separately</p>
+  </div>
+</footer>
+
+<script>
+// ---- SCROLL REVEAL ----
+const observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.classList.add('vis');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(function(r){ observer.observe(r); });
+
+// ---- BILLING TOGGLE ----
+var monthly = false;
+var prices = [
+  {id:'p0', once:'$199', mo:'$35'},
+  {id:'p1', once:'$499', mo:'$75'},
+  {id:'p2', once:'$999', mo:'$130'}
+];
+
+function toggleBilling(){
+  monthly = !monthly;
+  var btn = document.getElementById('tog');
+  btn.classList.toggle('on', monthly);
+  document.getElementById('lbl-once').classList.toggle('active', !monthly);
+  document.getElementById('lbl-monthly').classList.toggle('active', monthly);
+  var period = monthly ? '/mo' : '\u00a0one-time';
+  prices.forEach(function(p){
+    document.getElementById(p.id).textContent = monthly ? p.mo : p.once;
+  });
+  ['pp0','pp1','pp2'].forEach(function(id){
+    document.getElementById(id).textContent = period;
+  });
+}
+
+// ---- SMOOTH NAV SCROLL ----
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var target = document.querySelector(this.getAttribute('href'));
+    if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>
